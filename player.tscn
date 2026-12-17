@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://clyamv4i4ovnj"]
+
+[ext_resource type="Script" uid="uid://b686cftd1mnle" path="res://player.gd" id="1_onrkg"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_u0ya7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u0ya7"]
+size = Vector2(48, 170)
+
+[node name="Player" type="CharacterBody2D" unique_id=760334166]
+script = ExtResource("1_onrkg")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=392924940]
+position = Vector2(23.75, 84.25)
+scale = Vector2(48.5, 169.5)
+mesh = SubResource("QuadMesh_u0ya7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1394260573]
+position = Vector2(24, 84)
+shape = SubResource("RectangleShape2D_u0ya7")

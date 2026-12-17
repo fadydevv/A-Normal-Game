@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://dluu21bvu3u0t"]
+
+[ext_resource type="Script" uid="uid://b7oed3ex7sqt7" path="res://game.gd" id="1_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://clyamv4i4ovnj" path="res://player.tscn" id="1_ig7tw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dtglo"]
+size = Vector2(22, 811)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wt34f"]
+size = Vector2(1309.5, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yex4w"]
+size = Vector2(1313, 50)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ashne"]
+size = Vector2(86.5, 714)
+
+[node name="Game" type="Node2D" unique_id=1964446925]
+script = ExtResource("1_0xm2m")
+
+[node name="bg" type="Polygon2D" parent="." unique_id=726455308]
+color = Color(0, 0, 0, 1)
+polygon = PackedVector2Array(-26, -44, 1309, -51, 1311, 771, -58, 769)
+metadata/_edit_lock_ = true
+
+[node name="Walls" type="StaticBody2D" parent="." unique_id=631066592]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls" unique_id=2009266965]
+position = Vector2(-13, 364.5)
+shape = SubResource("RectangleShape2D_dtglo")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Walls" unique_id=303508220]
+position = Vector2(653.75, -11)
+shape = SubResource("RectangleShape2D_wt34f")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Walls" unique_id=1062006120]
+position = Vector2(655.5, 748)
+shape = SubResource("RectangleShape2D_yex4w")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="Walls" unique_id=1544899976]
+position = Vector2(1333.75, 356)
+shape = SubResource("RectangleShape2D_ashne")
+
+[node name="Player1" parent="." unique_id=760334166 instance=ExtResource("1_ig7tw")]
+position = Vector2(10, 20)
+player_type = 1
+
+[node name="Player2" parent="." unique_id=385086592 instance=ExtResource("1_ig7tw")]
+position = Vector2(1212, 14)
+player_type = 2
