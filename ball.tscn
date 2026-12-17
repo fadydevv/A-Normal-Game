@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://c1lwjyew7a338"]
+
+[ext_resource type="Script" uid="uid://dhc23sf3r304v" path="res://ball.gd" id="1_x8fbi"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_u0ya7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dtglo"]
+size = Vector2(1, 0.9848484)
+
+[node name="Ball" type="CharacterBody2D" unique_id=805471555]
+script = ExtResource("1_x8fbi")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=1338796331]
+scale = Vector2(33, 33)
+mesh = SubResource("QuadMesh_u0ya7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1254133726]
+scale = Vector2(33, 33)
+shape = SubResource("RectangleShape2D_dtglo")

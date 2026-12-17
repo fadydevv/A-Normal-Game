@@ -10,8 +10,11 @@ var down_in := "Down"
 const max_velocity : float = 400.0
 var acceleration : float = 300.0
 var slippery : float = 25.0
+var start_x : float
 
 func _ready() -> void:
+	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
+	start_x = position.x
 	if player_type == 2:
 		up_in += "_2"
 		down_in += "_2"
@@ -31,3 +34,4 @@ func _physics_process(delta: float) -> void:
 	if inputdir == 0.0:
 		velocity.y = move_toward(velocity.y, 0.0, slippery)
 	move_and_slide()
+	position.x = start_x

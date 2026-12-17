@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b7oed3ex7sqt7" path="res://game.gd" id="1_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://clyamv4i4ovnj" path="res://player.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://c1lwjyew7a338" path="res://ball.tscn" id="3_h2yge"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dtglo"]
 size = Vector2(22, 811)
@@ -41,10 +42,13 @@ shape = SubResource("RectangleShape2D_yex4w")
 position = Vector2(1333.75, 356)
 shape = SubResource("RectangleShape2D_ashne")
 
+[node name="Ball" parent="." unique_id=805471555 instance=ExtResource("3_h2yge")]
+position = Vector2(625, 287)
+
 [node name="Player1" parent="." unique_id=760334166 instance=ExtResource("1_ig7tw")]
-position = Vector2(10, 20)
+position = Vector2(42, 36)
 player_type = 1
 
 [node name="Player2" parent="." unique_id=385086592 instance=ExtResource("1_ig7tw")]
-position = Vector2(1212, 14)
+position = Vector2(1197, 34)
 player_type = 2
