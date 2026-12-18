@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://bbmgt6uhbxy7k"]
+
+[ext_resource type="Script" uid="uid://cqei5yy2ci4eb" path="res://score_disp.gd" id="1_vnyop"]
+
+[node name="Score_disp" type="Control" unique_id=1611902300]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_vnyop")
+
+[node name="LeftScore" type="Label" parent="." unique_id=740154741]
+layout_mode = 0
+offset_left = 220.0
+offset_right = 420.0
+offset_bottom = 140.0
+theme_override_font_sizes/font_size = 100
+text = "11"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RightScore" type="Label" parent="." unique_id=718340275]
+layout_mode = 0
+offset_left = 860.0
+offset_right = 1060.0
+offset_bottom = 140.0
+theme_override_font_sizes/font_size = 100
+text = "11"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Center" type="Marker2D" parent="." unique_id=1097482103]
+position = Vector2(640, 0)
+
+[node name="Quarter" type="Marker2D" parent="." unique_id=574246913]
+position = Vector2(320, 0)
+
+[node name="ThreeQuarters" type="Marker2D" parent="." unique_id=120235623]
+position = Vector2(960, 0)

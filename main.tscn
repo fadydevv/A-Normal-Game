@@ -2,12 +2,17 @@
 
 [ext_resource type="Script" uid="uid://b7oed3ex7sqt7" path="res://game.gd" id="1_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://clyamv4i4ovnj" path="res://player.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://bbmgt6uhbxy7k" path="res://score_disp.tscn" id="2_7mycd"]
 [ext_resource type="PackedScene" uid="uid://c1lwjyew7a338" path="res://ball.tscn" id="3_h2yge"]
 [ext_resource type="PackedScene" uid="uid://dnlxtbxyfksnj" path="res://wall.tscn" id="4_lquwl"]
 [ext_resource type="PackedScene" uid="uid://dijbiu6dj3gp6" path="res://detector.tscn" id="5_7mycd"]
 
 [node name="Game" type="Node2D" unique_id=1964446925]
 script = ExtResource("1_0xm2m")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1636635856]
+
+[node name="Score_disp" parent="CanvasLayer" unique_id=1611902300 instance=ExtResource("2_7mycd")]
 
 [node name="bg" type="Polygon2D" parent="." unique_id=726455308]
 color = Color(0, 0, 0, 1)
