@@ -4,17 +4,42 @@
 
 [sub_resource type="QuadMesh" id="QuadMesh_u0ya7"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_u0ya7"]
-size = Vector2(55, 179)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wt34f"]
+size = Vector2(49, 169)
+
+[sub_resource type="GDScript" id="GDScript_4flbx"]
+script/source = "extends Area2D
+
+@onready var shape_cols : CollisionShape2D = $\"../Shape_collision\"
+
+func _on_body_entered(body:Node2D) -> void:
+	if body is Ball:
+		var y :float = global_position.y
+		var h : float = shape_cols.shape.size.y
+		body.bounce_paddle(y, h)
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dtglo"]
+size = Vector2(48.5, 174)
 
 [node name="Player" type="CharacterBody2D" unique_id=760334166]
 script = ExtResource("1_onrkg")
 
-[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=392924940]
-position = Vector2(23.75, 84.25)
+[node name="Shape" type="MeshInstance2D" parent="." unique_id=392924940]
+position = Vector2(1.2499999, 1.75)
 scale = Vector2(48.5, 169.5)
 mesh = SubResource("QuadMesh_u0ya7")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1394260573]
-position = Vector2(22.5, 82.5)
-shape = SubResource("RectangleShape2D_u0ya7")
+[node name="Shape_collision" type="CollisionShape2D" parent="." unique_id=325768352]
+shape = SubResource("RectangleShape2D_wt34f")
+disabled = true
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1869854142]
+script = SubResource("GDScript_4flbx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=159042352]
+position = Vector2(1.25, 0)
+shape = SubResource("RectangleShape2D_dtglo")
+debug_color = Color(0.66550887, 0.31889278, 0.99353975, 0.41960785)
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
