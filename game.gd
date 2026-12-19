@@ -41,6 +41,7 @@ func detect_ballout(detector_type):
 	elif detector_type == 2: #left scored
 		score.x += 1
 	score_disp.set_score(score)
+	
 	if score.x >= finaL_score or score.y >= finaL_score:
 		if score.x >= finaL_score: #left wins
 			print("Left player wins!")
@@ -48,4 +49,3 @@ func detect_ballout(detector_type):
 			print("Right player wins!")
 		reset_game()
 	reset_round()
-	

@@ -1,5 +1,6 @@
 extends CharacterBody2D
 
+@export var is_ai = false
 @export var player_type : int
 @onready var coll_shape : CollisionShape2D = $Shape_collision
 
@@ -8,10 +9,11 @@ static var active_player := 1
 var up_in := "Up"
 var down_in := "Down"
 
-const max_velocity : float = 1000.0
-var acceleration : float = 1000.0
-var slippery : float = acceleration * 50
+const max_velocity : float = 700.0
+var acceleration : float = 4200.0
+var decceleration : float = 3200.0
 var start_x : float
+var ai_target_pos : float = 360.0
 
 func _ready() -> void:
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
@@ -27,16 +29,48 @@ func _physics_process(delta: float) -> void:
 		active_player = 1
 		
 	var inputdir := 0.0
-	if active_player == player_type:
-		inputdir = Input.get_axis(up_in, down_in)
+	
+	if !is_ai:
+		if active_player == player_type:
+			inputdir = Input.get_axis(up_in, down_in)
+	else:
+		inputdir = ai_movementdir()
 	velocity.x = 0.0
 	velocity.y += inputdir * acceleration * delta
 	velocity.y = clampf(velocity.y, -max_velocity, max_velocity)
 	if inputdir == 0.0:
-		velocity.y = move_toward(velocity.y, 0.0, slippery * delta)
+		velocity.y = move_toward(velocity.y, 0.0, decceleration * delta)
 	move_and_slide()
 	position.x = start_x
-
+	var half_height = coll_shape.shape.size.y * 0.5
+	# made this rather than position = clampf
+	# since it makes movement smoother by turning vel. to 0 directly
+	var clamp_y = clampf(position.y, 5 + half_height, 715 - half_height)
+	if clamp_y != position.y:
+		position.y = clamp_y
+		velocity.y = 0.0
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body is Ball:
 		body.bounce_paddle(global_position.y, coll_shape.shape.size.y)
+
+func ai_movementdir():
+	# absolute vertical dist between paddle and target
+	var dist_target = abs(ai_target_pos - global_position.y)
+	# deadzone
+	var accuracy_dist = 25.0
+	
+	var ball = get_tree().get_first_node_in_group("ballgrp")
+	# set target postition to the current position of the ball
+	ai_target_pos = ball.global_position.y
+	
+	#if the target distance > deadzone
+	if dist_target > accuracy_dist:
+		if ai_target_pos > global_position.y:
+			#up
+			return 1
+		else:
+			#down
+			return -1
+	# it is in deadzone
+	else:
+		return 0

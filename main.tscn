@@ -28,6 +28,7 @@ player_type = 1
 
 [node name="Player2" parent="." unique_id=385086592 instance=ExtResource("1_ig7tw")]
 position = Vector2(1193, 169)
+is_ai = true
 player_type = 2
 
 [node name="Wall_upper" parent="." unique_id=1915731962 instance=ExtResource("4_lquwl")]
@@ -45,3 +46,8 @@ detector_type = 2
 
 [node name="StartDelay" type="Timer" parent="." unique_id=1170221226]
 one_shot = true
+
+[node name="Ballpath" type="Line2D" parent="." unique_id=1366230725]
+points = PackedVector2Array(1166, 169)
+width = 4.0
+default_color = Color(1, 0, 0, 1)
