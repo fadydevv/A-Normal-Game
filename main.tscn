@@ -46,8 +46,3 @@ detector_type = 2
 
 [node name="StartDelay" type="Timer" parent="." unique_id=1170221226]
 one_shot = true
-
-[node name="Ballpath" type="Line2D" parent="." unique_id=1366230725]
-points = PackedVector2Array(1166, 169)
-width = 4.0
-default_color = Color(1, 0, 0, 1)

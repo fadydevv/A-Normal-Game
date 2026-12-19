@@ -1,19 +1,24 @@
 extends CharacterBody2D
 
+@export_group("Player Settings")
 @export var is_ai = false
 @export var player_type : int
+
+@export_group("Kinematics & Motion")
+@export var max_velocity : float = 700.0
+@export var acceleration : float = 4200.0
+@export var decceleration : float = 3200.0
+@export var deadzone_ai : float = 25.0
+@export var smoothingdist_ai: float = 110.0
+
 @onready var coll_shape : CollisionShape2D = $Shape_collision
 
 static var active_player := 1
-
+var start_x : float
+var ai_target_pos : float = 360.0
 var up_in := "Up"
 var down_in := "Down"
 
-const max_velocity : float = 700.0
-var acceleration : float = 4200.0
-var decceleration : float = 3200.0
-var start_x : float
-var ai_target_pos : float = 360.0
 
 func _ready() -> void:
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
@@ -54,23 +59,18 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 		body.bounce_paddle(global_position.y, coll_shape.shape.size.y)
 
 func ai_movementdir():
-	# absolute vertical dist between paddle and target
-	var dist_target = abs(ai_target_pos - global_position.y)
-	# deadzone
-	var accuracy_dist = 25.0
+	# -ve = down, +ve = up
+	var disp_target = ai_target_pos - global_position.y
+	var abs_dist = abs(disp_target)
 	
 	var ball = get_tree().get_first_node_in_group("ballgrp")
 	# set target postition to the current position of the ball
 	ai_target_pos = ball.global_position.y
-	
-	#if the target distance > deadzone
-	if dist_target > accuracy_dist:
-		if ai_target_pos > global_position.y:
-			#up
-			return 1
-		else:
-			#down
-			return -1
-	# it is in deadzone
-	else:
+	#in deadzone
+	if abs_dist <= deadzone_ai:
 		return 0
+	#get magnitude of the push
+	#it outputs a percentage of hte distance left
+	var stregth := clampf((abs_dist - deadzone_ai)/smoothingdist_ai, 0.2, 1.0)
+	#get direction of push and return it
+	return sign(disp_target) * stregth
